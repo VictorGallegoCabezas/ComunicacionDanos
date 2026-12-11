@@ -33,7 +33,7 @@ public class CdpTest extends BaseTest{
 		
 	}
 
-	//@Test()
+	@Test()
 	@Story("Alta de Parte de Accidente vía telefónica")
     @DisplayName("CP01 - Verificar el Alta de Parte de Accidente vía telefónica")
     @Description("Prueba end-to-end que valida el flujo completo de Alta de Parte de Accidente vía telefónica con captura de evidencias.")
@@ -62,7 +62,7 @@ public class CdpTest extends BaseTest{
 		
 	}
 	
-	//@Test()
+	@Test()
 	@Story("Alta de Parte de Accidente vía internet")
     @DisplayName("CP01 - Verificar el Alta de Parte de Accidente vía internet")
     @Description("Prueba end-to-end que valida el flujo completo de Alta de Parte de Accidente vía internet con captura de evidencias.")

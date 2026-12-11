@@ -12,7 +12,6 @@ import cdm.test.pages.materiales.vi.AseguradoViPage;
 import cdm.test.pages.materiales.vi.DanosViPage;
 import cdm.test.pages.materiales.vi.DatosDanosViPage;
 import cdm.test.pages.materiales.vi.PreguntasInicialesViPage;
-import cdm.test.pages.materiales.vi.ProteccionDatosViPage;
 import cdm.test.pages.materiales.vi.ResumenViPage;
 import cdm.test.pages.materiales.vt.AseguradoPageVt;
 import cdm.test.pages.materiales.vt.DanosVtPage;
@@ -80,7 +79,7 @@ public class CdmTest extends BaseTest {
         //cierre.comprobarDescargaPdf("cdm");        
     }
     
-    //@Test
+    @Test
     public void comunicacionDanosMaterialesVITest() throws InterruptedException {
     	
     	loginCertificado(urlVi);        
