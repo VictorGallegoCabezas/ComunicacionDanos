@@ -25,6 +25,11 @@ public class DatosDanosViPage extends BasePage{
 	    WebElement textArea = wait.until(ExpectedConditions.visibilityOfElementLocated(txtObservacion));
 	    textArea.clear();
 	    textArea.sendKeys("Texto de observación para el bien de vehículos.");
+	    //tipo vehiculo
+	    By selectTipoVehiculo = By.name("tipoVehiculo");
+        WebElement comboTipoVehiculo = wait.until(ExpectedConditions.visibilityOfElementLocated(selectTipoVehiculo));
+        Select selectorTipoVehiculo = new Select(comboTipoVehiculo);
+        selectorTipoVehiculo.selectByValue("41");
 	    //lupa marca
 	    By btnBuscarMarca = By.cssSelector("input.botonAyuda[alt='Buscar']");
 	    WebElement boton = wait.until(ExpectedConditions.elementToBeClickable(btnBuscarMarca));
@@ -59,24 +64,7 @@ public class DatosDanosViPage extends BasePage{
 		By txtLugar = By.name("lugarNoTaller");
 	    WebElement textAreaLugar = wait.until(ExpectedConditions.visibilityOfElementLocated(txtLugar));
 	    textAreaLugar.clear();
-	    textAreaLugar.sendKeys("En mi garage");
-		//Lupa aseguradora
-	    By btnPoliza = By.name("poliza");
-	    WebElement botonPoliza = wait.until(ExpectedConditions.elementToBeClickable(btnPoliza));
-	    botonPoliza.click();
-	    //Ayuda aseguradora
-	    By imgBuscarAseguradora = By.cssSelector("img[alt='Buscar']");
-	    WebElement imagenAseguradora = wait.until(ExpectedConditions.elementToBeClickable(imgBuscarAseguradora));
-	    imagenAseguradora.click();
-	    //Select aseguradora
-	    By linkAcredia = By.linkText("ACREDIA VERSICHERUNG AG");
-	    WebElement enlaceAcredia = wait.until(ExpectedConditions.elementToBeClickable(linkAcredia));
-	    enlaceAcredia.click();
-	    //numero poliza
-	    By txtPoliza = By.name("numeroPoliza");
-	    WebElement textPoliza = wait.until(ExpectedConditions.visibilityOfElementLocated(txtPoliza));
-	    textPoliza.clear();
-	    textPoliza.sendKeys("123456Poliza");
+	    textAreaLugar.sendKeys("En mi garage");		
 	    //Aceptar
 	    By btnAceptar = By.xpath("//input[@value='Aceptar' and contains(@onclick, 'validoSiniestro2')]");
 	    WebElement botonAceptar = wait.until(ExpectedConditions.elementToBeClickable(btnAceptar));

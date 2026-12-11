@@ -72,9 +72,7 @@ public class PagosPage extends BasePage {
     	driver.findElement(By.name("cuenta1")).sendKeys("0000");
     	driver.findElement(By.name("cuenta2")).sendKeys("0440");
     	driver.findElement(By.name("cuenta3")).sendKeys("0044");
-    	
-    	guardarCaptura("Página pagos");
-    	
+    	    	   	
     	if (modo.equalsIgnoreCase("VI")) {
     		By btnAceptarPago = By.xpath("//input[@value='Aceptar' and contains(@onclick, 'validoPago')]");
     		WebElement boton = wait.until(ExpectedConditions.elementToBeClickable(btnAceptarPago));
@@ -86,7 +84,6 @@ public class PagosPage extends BasePage {
 	
 			((JavascriptExecutor) driver).executeScript("arguments[0].click();", boton);
     	}
-
         
     }
     

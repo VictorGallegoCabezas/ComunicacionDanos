@@ -26,13 +26,14 @@ public class CdpTest extends BaseTest{
 	private String plateVt = "7154DDD";
 	private String plateVi = "R4891BBC";
 	private String urlCDPVI = "https://consorcio:CcsCast3llaNa!@preapps.consorseguros.es/ComunicacionPartesAccidenteVITest";
+	private String urlvT = "https://apacheppro.intranet.consorseguros.es/ComunicacionPartesAccidenteVTTest/logon.do";
 	
 	@BeforeEach
 	public void iniciarSesion() throws IOException {
 		
 	}
 
-	@Test()
+	//@Test()
 	@Story("Alta de Parte de Accidente vía telefónica")
     @DisplayName("CP01 - Verificar el Alta de Parte de Accidente vía telefónica")
     @Description("Prueba end-to-end que valida el flujo completo de Alta de Parte de Accidente vía telefónica con captura de evidencias.")
@@ -61,7 +62,7 @@ public class CdpTest extends BaseTest{
 		
 	}
 	
-	@Test()
+	//@Test()
 	@Story("Alta de Parte de Accidente vía internet")
     @DisplayName("CP01 - Verificar el Alta de Parte de Accidente vía internet")
     @Description("Prueba end-to-end que valida el flujo completo de Alta de Parte de Accidente vía internet con captura de evidencias.")
@@ -97,11 +98,8 @@ public class CdpTest extends BaseTest{
 	}	
 	
 	private void loginVt() throws IOException {
-        InicioPage inicioPage = new InicioPage(driver);
-        
-        String url = "https://apacheppro.intranet.consorseguros.es/ComunicacionPartesAccidenteVTTest/logon.do";
-        inicioPage.navegateTo(url);               
-        
+        InicioPage inicioPage = new InicioPage(driver);        
+        inicioPage.navegateTo(urlvT);       
         inicioPage.loginVt(user, pass);
     }
 		

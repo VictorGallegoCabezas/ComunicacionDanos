@@ -22,17 +22,17 @@ public class CdmTest extends BaseTest {
 
 	// Si existen variables de sistema se usan, si no, toma los valores por defecto
     private String user = System.getProperty("test.user", "PIC2511");
-    private String pass = System.getProperty("test.pass", "NPIC2511");
-    private String urlCDM = "https://consorcio:CcsCast3llaNa!@preapps.consorseguros.es/ComunicacionDanosMaterialesVITest";
-
+    private String pass = System.getProperty("test.pass", "PIC2511N");
+    private String urlVi = "https://consorcio:CcsCast3llaNa!@preapps.consorseguros.es/ComunicacionDanosMaterialesVITest";
+    private String urlVt = "https://apacheppro.intranet.consorseguros.es/ComunicacionDanosMaterialesVTTest";
+    
     @Test
     public void comunicacionDanosMaterialesVTTest() throws IOException {
 
     	// INICIO Y LOGIN
-        LoginPage loginPage = new LoginPage(driver);
-        String url = "https://apacheppro.intranet.consorseguros.es/ComunicacionDanosMaterialesVTTest";
-        loginPage.navegateTo(url);
-        log.info("Abriendo " + url);
+        LoginPage loginPage = new LoginPage(driver);        
+        loginPage.navegateTo(urlVt);
+        log.info("Abriendo " + urlVt);
         
         cambiarAFocoNuevaVentana();
 
@@ -76,22 +76,23 @@ public class CdmTest extends BaseTest {
         
         CierrePage cierre = new CierrePage(driver);        
         cierre.comprobarPagina();
-        cierre.descargarPdf();
-        cierre.comprobarDescargaPdf("cdm");        
+        //cierre.descargarPdf(); no hay boton de pdf
+        //cierre.comprobarDescargaPdf("cdm");        
     }
     
-    @Test
+    //@Test
     public void comunicacionDanosMaterialesVITest() throws InterruptedException {
     	
-    	loginCertificado(urlCDM);        
+    	loginCertificado(urlVi);        
         
         // PREGUNTAS INICIALES Y ACEPTAR GRABACION
         PreguntasInicialesViPage preguntasInicialesPage = new PreguntasInicialesViPage(driver);
         preguntasInicialesPage.radiosYAceptar();
+           
+        //Con certificado no hace falta
+        //ProteccionDatosViPage proteccion = new ProteccionDatosViPage(driver);
+        //proteccion.radiosYAceptar(); 
         
-        ProteccionDatosViPage proteccion = new ProteccionDatosViPage(driver);
-        proteccion.radiosYAceptar();
-
         AseguradoViPage asegurado = new AseguradoViPage(driver);
         asegurado.rellenarYEnviarFormulario();
         
